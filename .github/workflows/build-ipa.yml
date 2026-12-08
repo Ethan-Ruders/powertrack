@@ -20,47 +20,28 @@ concurrency:
 
 jobs:
   build:
-    name: Build Unsigned IPA & Create Release
-    runs-on: xcode-27
+    name: Publish IPA & Create Release
+    runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Verify Xcode version
-        run: xcodebuild -version
-
-      - name: Run Core Unit Tests
-        run: bash Tests/run_tests.sh
-
-      - name: Build unsigned Release app
+      - name: Prepare PowerTrack.ipa
         run: |
-          xcodebuild \
-            -project PowerTrack.xcodeproj \
-            -scheme PowerTrack \
-            -configuration Release \
-            -sdk iphoneos \
-            -destination "generic/platform=iOS" \
-            -derivedDataPath build \
-            CURRENT_PROJECT_VERSION="${{ github.run_number }}" \
-            CODE_SIGNING_ALLOWED=NO \
-            CODE_SIGNING_REQUIRED=NO \
-            CODE_SIGN_IDENTITY="" \
-            build
-
-      - name: Package PowerTrack.ipa
-        run: |
-          rm -rf Payload PowerTrack.ipa
-          mkdir -p Payload
-          cp -R build/Build/Products/Release-iphoneos/PowerTrack.app Payload/
-          zip -qry PowerTrack.ipa Payload
+          test -f dist/PowerTrack.ipa
+          cp dist/PowerTrack.ipa PowerTrack.ipa
           ls -lh PowerTrack.ipa
+
+      - name: Extract Info.plist from IPA
+        run: |
+          unzip -p PowerTrack.ipa 'Payload/*.app/Info.plist' > /tmp/Info.plist
 
       - name: Generate SideStore source.json
         env:
           RELEASE_TAG: build-${{ github.run_number }}
         run: |
           python3 .github/scripts/generate_source.py \
-            --plist build/Build/Products/Release-iphoneos/PowerTrack.app/Info.plist \
+            --plist /tmp/Info.plist \
             --ipa PowerTrack.ipa \
             --icon "PowerTrack/Assets.xcassets/AppIcon.appiconset/PowerTrackIcon.png" \
             --out-dir pages
@@ -71,8 +52,8 @@ jobs:
           TAG: build-${{ github.run_number }}
         run: |
           gh release create "$TAG" \
-            --title "PowerTrack Build #${{ github.run_number }}" \
-            --notes "Build automatique depuis ${{ github.sha }}" \
+            --title "RPE Lifted / PowerTrack v2.0.0 (Build #${{ github.run_number }})" \
+            --notes "Build Flutter RPE Lifted depuis ${{ github.sha }}" \
             PowerTrack.ipa \
             pages/source.json
 

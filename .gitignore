@@ -8,6 +8,7 @@ xcuserdata/
 build/
 DerivedData/
 *.ipa
+!dist/PowerTrack.ipa
 *.xcarchive
 Payload/
 

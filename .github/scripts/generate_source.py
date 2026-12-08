@@ -62,13 +62,14 @@ def build_source_payload(
         "iconURL": f"{pages_base}/icon.png",
         "apps": [
             {
-                "name": "PowerTrack",
+                "name": "RPE Lifted",
                 "bundleIdentifier": bundle_id,
                 "developerName": "Ethan Ruders",
-                "subtitle": "Suivi de force athlétique",
+                "subtitle": "Suivi de force athlétique SBD",
                 "localizedDescription": (
-                    "Application native SwiftUI/SwiftData de suivi de force athlétique "
-                    "(Powerlifting) avec chronomètre intelligent et Live Activity."
+                    "Application de suivi de force athlétique (Powerlifting SBD) : "
+                    "gestion de blocs, programmation RPE/1RM, séance in-gym, chronomètre "
+                    "de repos et statistiques FFForce."
                 ),
                 "iconURL": f"{pages_base}/icon.png",
                 "tintColor": "#DE7A42",

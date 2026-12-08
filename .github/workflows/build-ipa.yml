@@ -43,7 +43,7 @@ jobs:
           python3 .github/scripts/generate_source.py \
             --plist /tmp/Info.plist \
             --ipa PowerTrack.ipa \
-            --icon "PowerTrack/Assets.xcassets/AppIcon.appiconset/PowerTrackIcon.png" \
+            --icon "dist/icon.png" \
             --out-dir pages
 
       - name: Create GitHub Release

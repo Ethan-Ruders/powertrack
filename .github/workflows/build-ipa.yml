@@ -51,8 +51,9 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           TAG: build-${{ github.run_number }}
         run: |
+          APP_VER=$(python3 -c 'import json; d=json.load(open("pages/source.json")); print(d["apps"][0]["versions"][0]["version"])')
           gh release create "$TAG" \
-            --title "RPE Lifted / PowerTrack v2.0.0 (Build #${{ github.run_number }})" \
+            --title "RPE Lifted / PowerTrack v${APP_VER} (Build #${{ github.run_number }})" \
             --notes "Build Flutter RPE Lifted depuis ${{ github.sha }}" \
             PowerTrack.ipa \
             pages/source.json
